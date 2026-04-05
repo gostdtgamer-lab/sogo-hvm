@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;text-align:center">
+
+<h1>Solo Cloud</h1>
+
+<h2>Login</h2>
+<input id="user" placeholder="Username"><br>
+<input id="pass" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+
+<div id="panel" style="display:none;">
+<h2>Create VPS</h2>
+<input id="name" placeholder="Name"><br>
+<button onclick="create()">Create VPS</button>
+</div>
+
+<script>
+let currentUser = "";
+
+function login() {
+    fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: user.value,
+            password: pass.value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        if(d.status==="ok"){
+            currentUser = user.value;
+            panel.style.display="block";
+        }
+    });
+}
+
+function create(){
+    fetch("/create", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            user: currentUser,
+            name: name.value
+        })
+    });
+}
+</script>
+
+</body>
+</html>
